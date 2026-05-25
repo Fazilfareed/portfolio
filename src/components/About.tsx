@@ -119,7 +119,7 @@ export const About: React.FC = () => {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-accent-cyan/20 to-accent-violet/20 z-20 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500" />
                 <img
-                  src="/front view profile.png"
+                  src="/side_view_profile.png"
                   alt="Profile"
                   className="w-full h-full object-cover"
                 />
