@@ -213,7 +213,7 @@ export const Hero: React.FC = () => {
             <div className="w-90 h-90 rounded-full overflow-hidden border-2 border-accent-violet/50 bg-bg-secondary flex items-center justify-center">
               {/* Placeholder for actual image */}
               <img
-                src="/front_view_profile.png"
+                src="/side_view_profile.png"
                 alt="Profile"
                 className="w-full h-full object-cover"
               />

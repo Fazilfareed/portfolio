@@ -1,11 +1,11 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowUp } from "lucide-react";
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: "smooth",
     });
   };
   return (
@@ -21,26 +21,26 @@ export const Footer: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-6 text-sm font-medium text-text-secondary">
             <a
               href="#about"
-              className="hover:text-accent-cyan transition-colors">
-              
+              className="hover:text-accent-cyan transition-colors"
+            >
               About
             </a>
             <a
               href="#projects"
-              className="hover:text-accent-cyan transition-colors">
-              
+              className="hover:text-accent-cyan transition-colors"
+            >
               Projects
             </a>
             <a
               href="#experience"
-              className="hover:text-accent-cyan transition-colors">
-              
+              className="hover:text-accent-cyan transition-colors"
+            >
               Experience
             </a>
             <a
               href="#contact"
-              className="hover:text-accent-cyan transition-colors">
-              
+              className="hover:text-accent-cyan transition-colors"
+            >
               Contact
             </a>
           </div>
@@ -50,13 +50,9 @@ export const Footer: React.FC = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-text-secondary">
           <p>
-            Designed & Built by{' '}
-            <span className="text-text-primary font-medium">Mohomad Fazil</span>{' '}
+            Designed & Built by{" "}
+            <span className="text-text-primary font-medium">Mohomad Fazil</span>{" "}
             · 2026
-          </p>
-          <p className="flex items-center gap-2">
-            Made with <span className="text-red-500 animate-pulse">❤️</span> in
-            Sri Lanka 🇱🇰
           </p>
         </div>
       </div>
@@ -64,23 +60,23 @@ export const Footer: React.FC = () => {
       {/* Back to top button */}
       <motion.button
         initial={{
-          opacity: 0
+          opacity: 0,
         }}
         whileInView={{
-          opacity: 1
+          opacity: 1,
         }}
         viewport={{
-          margin: '0px 0px -200px 0px'
+          margin: "0px 0px -200px 0px",
         }}
         onClick={scrollToTop}
         className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-accent-cyan hover:border-accent-cyan hover:shadow-glow transition-all z-50 group"
-        aria-label="Back to top">
-        
+        aria-label="Back to top"
+      >
         <ArrowUp
           size={24}
-          className="group-hover:-translate-y-1 transition-transform" />
-        
+          className="group-hover:-translate-y-1 transition-transform"
+        />
       </motion.button>
-    </footer>);
-
+    </footer>
+  );
 };
