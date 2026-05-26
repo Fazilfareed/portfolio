@@ -1,6 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import TypingName from "./Logo";
+
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({
@@ -13,14 +15,11 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
           {/* Logo */}
+          {/* <div className="font-display text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-violet">
+            MOHOMAD FAZIL
+          </div> */}
+          <TypingName />
 
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-brand-cyan/20 group-hover:shadow-brand-cyan/40 transition-all overflow-hidden">
-            <img
-              src="/FF_logo_mohomad_fazil.svg"
-              alt="FF Logo"
-              className="w-10 h-10 object-contain"
-            />
-          </div>
           {/* Mini Nav */}
           <div className="flex flex-wrap justify-center gap-6 text-sm font-medium text-text-secondary">
             <a

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
+import TypingName from "./Logo";
+
 const NAV_LINKS = [
   {
     name: "Home",
@@ -92,13 +94,9 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-brand-cyan/20 group-hover:shadow-brand-cyan/40 transition-all overflow-hidden">
-            <img
-              src="/FF_logo_mohomad_fazil.svg"
-              alt="FF Logo"
-              className="w-10 h-10 object-contain"
-            />
-          </div>
+          <a href="#home" onClick={(e) => scrollToSection(e, "#home")}>
+            <TypingName />
+          </a>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-4">
