@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { ChangeEvent, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -9,13 +9,38 @@ import {
   Github,
   Linkedin,
 } from "lucide-react";
+import validationContactForm from "../../utils/validationContactForm";
+import { submitContactForm } from "../../services/ContactServices";
+
 export const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const handleSubmit = (e: React.FormEvent) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     // Simulate API call
+    console.log("checking validation");
+    const validatedformError = await validationContactForm(formData);
+    console.log("validation success")
+    
+    if (Object.keys(validatedformError).length > 0) {
+      console.log(validatedformError);
+      setErrors(validatedformError);
+      // showToast("Please fix the errors in the form", "error");
+      return;
+    }
+    try {
+      const res = await submitContactForm(formData);
+    } catch (err) {}
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
@@ -23,6 +48,18 @@ export const Contact: React.FC = () => {
       setTimeout(() => setSubmitted(false), 3000);
     }, 1500);
   };
+
+  // Handle form input changes
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
+    //only works for input fields, need to add(added) textarea separately(HTMLTextAreaElement)
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   const CONTACT_INFO = [
     {
       icon: Mail,
@@ -205,9 +242,12 @@ export const Contact: React.FC = () => {
                     <input
                       type="text"
                       id="name"
+                      name="name"
+                      value={formData.name}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-bg-secondary border border-border focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all text-text-primary"
                       placeholder="Fazil Fareed"
+                      onChange={handleChange}
                     />
                   </div>
                   <div className="space-y-2">
@@ -220,9 +260,12 @@ export const Contact: React.FC = () => {
                     <input
                       type="email"
                       id="email"
+                      name="email"
+                      value={formData.email}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-bg-secondary border border-border focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all text-text-primary"
                       placeholder="Fazil@example.com"
+                      onChange={handleChange}
                     />
                   </div>
                 </div>
@@ -236,12 +279,22 @@ export const Contact: React.FC = () => {
                   </label>
                   <select
                     id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl bg-bg-secondary border border-border focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all text-text-primary appearance-none"
                   >
-                    <option>Collaboration</option>
-                    <option>Internship Opportunity</option>
-                    <option>Research</option>
-                    <option>General</option>
+                    <option value="">Select a subject</option>
+
+                    <option value="Collaboration">Collaboration</option>
+
+                    <option value="Internship Opportunity">
+                      Internship Opportunity
+                    </option>
+
+                    <option value="Research">Research</option>
+
+                    <option value="General">General</option>
                   </select>
                 </div>
 
@@ -254,10 +307,13 @@ export const Contact: React.FC = () => {
                   </label>
                   <textarea
                     id="message"
+                    name="message"
+                    value={formData.message}
                     rows={5}
                     required
                     className="w-full px-4 py-3 rounded-xl bg-bg-secondary border border-border focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all text-text-primary resize-none"
                     placeholder="Your message here..."
+                    onChange={handleChange}
                   />
                 </div>
 

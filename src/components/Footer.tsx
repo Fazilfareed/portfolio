@@ -51,13 +51,13 @@ export const Footer: React.FC = () => {
 
         <div className="h-px w-full bg-border mb-8" />
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-text-secondary">
-          <p>
-            Designed & Built by{" "}
-            <span className="text-text-primary font-medium">Mohomad Fazil</span>{" "}
-            · 2026
-          </p>
-        </div>
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-text-secondary">
+            <p>
+              Designed & Built by{" "}
+              <span className="text-text-primary font-medium">Mohomad Fazil</span>{" "}
+              · 2026
+            </p>
+          </div>
       </div>
 
       {/* Back to top button */}
