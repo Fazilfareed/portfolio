@@ -10,7 +10,7 @@ type ContactFormData = {
 
 export const submitContactForm = async (data: ContactFormData) => {
   console.log("Submitting contact form with data:", data);
-  const response = await api.post("/contacts", data);
+  const response = await api.post("/protfolio/contacts", data);
   // const response = "going to send data to api";
   console.log("Received response from API:", response);
   return response;
