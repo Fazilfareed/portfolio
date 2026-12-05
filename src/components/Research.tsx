@@ -1,216 +1,102 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Database, Cpu, ShieldAlert, ArrowRight } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Cpu } from 'lucide-react';
+import { RESEARCH } from '../data/portfolioData';
+
 export const Research: React.FC = () => {
   return (
-    <section id="research" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="research" className="py-20 border-t border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0
-          }}
-          viewport={{
-            once: true
-          }}
-          className="mb-12">
-          
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary flex items-center gap-4">
-            <span className="text-accent-cyan font-mono text-xl">03.</span>
-            Featured Research
-            <div className="h-px bg-border flex-grow ml-4 max-w-xs" />
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          className="mb-12"
+        >
+          <span className="text-xs font-mono uppercase tracking-widest text-accent-primary">
+            02 / Research
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary mt-2">
+            Featured Undergraduate Research
           </h2>
         </motion.div>
 
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 30
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0
-          }}
-          viewport={{
-            once: true
-          }}
-          className="relative rounded-2xl bg-bg-card border border-accent-cyan/30 p-1 overflow-hidden group">
-          
-          {/* Glowing border effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-accent-cyan via-accent-violet to-accent-cyan opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
-
-          <div className="relative bg-bg-secondary rounded-xl p-6 md:p-10 h-full z-10 flex flex-col lg:flex-row gap-10 items-center">
-            {/* Content */}
-            <div className="flex-1 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-sm font-medium">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                </span>
-                In Progress — 2025–Present
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          className="rounded-2xl bg-bg-card border border-border overflow-hidden"
+        >
+          <div className="p-6 sm:p-8 lg:p-10 space-y-8">
+            {/* Header */}
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+              <div className="space-y-3 max-w-3xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-subtle border border-accent-primary/20 text-accent-primary text-xs font-mono">
+                  <Cpu size={13} />
+                  {RESEARCH.status}
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-text-primary leading-snug">
+                  {RESEARCH.title}
+                </h3>
+                <p className="text-xs font-mono text-text-muted">
+                  {RESEARCH.institution}
+                </p>
               </div>
 
-              <h3 className="font-display text-2xl md:text-3xl font-bold text-text-primary">
-                PSO-Enhanced Hybrid ML/DL Intrusion Detection System for IoT
-                Networks
-              </h3>
-
-              <p className="text-text-secondary leading-relaxed">
-                Designing a hybrid IDS combining traditional ML (Random Forest)
-                and deep learning (CNN, LSTM) optimized via Particle Swarm
-                Optimization (PSO) to secure resource-constrained IoT
-                environments against modern cyber threats.
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {[
-                '#MachineLearning',
-                '#DeepLearning',
-                '#IoTSecurity',
-                '#PSO',
-                '#CyberSecurity',
-                '#CNN',
-                '#LSTM',
-                '#RandomForest'].
-                map((tag) =>
-                <span
-                  key={tag}
-                  className="text-xs font-mono text-accent-violet bg-accent-violet/10 px-2 py-1 rounded">
-                  
-                    {tag}
-                  </span>
-                )}
+              <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-bg-secondary border border-border text-xs font-medium text-text-secondary shrink-0">
+                <ShieldCheck size={16} className="text-accent-primary" />
+                IoT Cyber Defense
               </div>
             </div>
 
-            {/* Architecture Diagram */}
-            <div className="w-full lg:w-1/2 bg-bg-card rounded-xl p-6 border border-border relative overflow-hidden">
-              <div className="absolute inset-0 bg-grid-pattern opacity-30" />
+            <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-4xl">
+              {RESEARCH.abstract}
+            </p>
 
-              <div className="relative z-10 flex flex-col items-center space-y-6">
-                {/* IoT Devices */}
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg bg-bg-secondary border border-border flex flex-col items-center">
-                    <Activity className="text-accent-cyan mb-1" size={24} />
-                    <span className="text-xs text-text-secondary">
-                      IoT Nodes
+            {/* 4-Stage Architecture Pipeline */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+              {RESEARCH.pipeline.map((stage, idx) => (
+                <div
+                  key={stage.step}
+                  className="relative p-5 rounded-xl bg-bg-secondary/70 border border-border flex flex-col justify-between gap-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-accent-primary font-semibold">
+                      STEP {stage.step}
                     </span>
+                    {idx < RESEARCH.pipeline.length - 1 && (
+                      <ArrowRight
+                        size={14}
+                        className="hidden lg:block text-text-muted"
+                      />
+                    )}
                   </div>
-                  <motion.div
-                    animate={{
-                      x: [0, 10, 0]
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity
-                    }}>
-                    
-                    <ArrowRight className="text-border" />
-                  </motion.div>
-                  <div className="p-3 rounded-lg bg-bg-secondary border border-border flex flex-col items-center">
-                    <Database className="text-accent-violet mb-1" size={24} />
-                    <span className="text-xs text-text-secondary">
-                      Data Stream
-                    </span>
+                  <div>
+                    <h4 className="font-display font-semibold text-sm text-text-primary mb-1">
+                      {stage.title}
+                    </h4>
+                    <p className="text-xs text-text-secondary leading-relaxed">
+                      {stage.detail}
+                    </p>
                   </div>
                 </div>
+              ))}
+            </div>
 
-                {/* Flow Line */}
-                <div className="h-8 w-px bg-gradient-to-b from-border to-accent-cyan relative">
-                  <motion.div
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_10px_var(--accent-cyan)]"
-                    animate={{
-                      top: ['0%', '100%']
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: 'linear'
-                    }} />
-                  
-                </div>
-
-                {/* Core Model */}
-                <div className="w-full p-4 rounded-xl border border-accent-cyan/50 bg-accent-cyan/5 relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent-cyan to-transparent opacity-50" />
-                  <div className="text-center text-sm font-medium text-accent-cyan mb-3">
-                    Hybrid Model Core
-                  </div>
-                  <div className="flex justify-center gap-3">
-                    <div className="px-3 py-1.5 rounded bg-bg-card border border-border text-xs">
-                      Random Forest
-                    </div>
-                    <div className="px-3 py-1.5 rounded bg-bg-card border border-border text-xs">
-                      +
-                    </div>
-                    <div className="px-3 py-1.5 rounded bg-bg-card border border-border text-xs">
-                      CNN
-                    </div>
-                    <div className="px-3 py-1.5 rounded bg-bg-card border border-border text-xs">
-                      +
-                    </div>
-                    <div className="px-3 py-1.5 rounded bg-bg-card border border-border text-xs">
-                      LSTM
-                    </div>
-                  </div>
-                </div>
-
-                {/* Flow Line */}
-                <div className="h-8 w-px bg-gradient-to-b from-accent-cyan to-accent-pink relative">
-                  <motion.div
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent-pink shadow-[0_0_10px_var(--accent-pink)]"
-                    animate={{
-                      top: ['0%', '100%']
-                    }}
-                    transition={{
-                      duration: 2,
-                      delay: 1,
-                      repeat: Infinity,
-                      ease: 'linear'
-                    }} />
-                  
-                </div>
-
-                {/* Optimizer & Output */}
-                <div className="flex items-center gap-4 w-full justify-center">
-                  <div className="p-3 rounded-lg bg-bg-secondary border border-accent-pink/30 flex flex-col items-center relative group">
-                    <div className="absolute inset-0 bg-accent-pink/10 rounded-lg animate-pulse" />
-                    <Cpu
-                      className="text-accent-pink mb-1 relative z-10"
-                      size={24} />
-                    
-                    <span className="text-xs text-text-secondary relative z-10">
-                      PSO Optimizer
-                    </span>
-                  </div>
-                  <motion.div
-                    animate={{
-                      x: [0, 10, 0]
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      delay: 0.5
-                    }}>
-                    
-                    <ArrowRight className="text-border" />
-                  </motion.div>
-                  <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 flex flex-col items-center">
-                    <ShieldAlert className="text-red-500 mb-1" size={24} />
-                    <span className="text-xs text-red-500 font-medium">
-                      Intrusion Alert
-                    </span>
-                  </div>
-                </div>
-              </div>
+            {/* Tags */}
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
+              {RESEARCH.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-md bg-bg-secondary border border-border text-xs font-mono text-text-secondary"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
         </motion.div>
       </div>
-    </section>);
-
+    </section>
+  );
 };

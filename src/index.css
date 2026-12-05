@@ -1,5 +1,5 @@
 /* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
 @import 'tailwindcss/base';
@@ -9,66 +9,74 @@
 /* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
 
 :root {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
+  --bg-primary: #fafafa;
+  --bg-secondary: #f4f4f5;
   --bg-card: #ffffff;
-  --accent-cyan: #0891b2;
-  --accent-violet: #7c3aed;
-  --accent-pink: #db2777;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border: rgba(8,145,178,0.2);
-  --glow: 0 4px 20px rgba(8,145,178,0.15);
+  --accent-primary: #0d9488;
+  --accent-secondary: #4f46e5;
+  --accent-subtle: rgba(13, 148, 136, 0.1);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border: rgba(9, 9, 11, 0.09);
 }
+
 .dark {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-card: #16161f;
-  --accent-cyan: #00f5ff;
-  --accent-violet: #8b5cf6;
-  --accent-pink: #f472b6;
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --border: rgba(0,245,255,0.15);
-  --glow: 0 0 20px rgba(0,245,255,0.3);
+  --bg-primary: #09090b;
+  --bg-secondary: #111114;
+  --bg-card: #141418;
+  --accent-primary: #2dd4bf;
+  --accent-secondary: #818cf8;
+  --accent-subtle: rgba(45, 212, 191, 0.1);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: 'Space Grotesk', sans-serif;
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
 }
-/* Custom Scrollbar */
+
+/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-cyan);
-  border-radius: 3px;
-  box-shadow: var(--glow);
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
 }
-/* Grid background */
-.bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
 }
-/* Hide cursor on desktop to use custom cursor */
-@media (min-width: 768px) {
-  body {
-    cursor: none;
-  }
-  a, button, input, textarea, select {
-    cursor: none;
-  }
+
+/* Subtle architectural dot grid */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

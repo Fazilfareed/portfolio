@@ -25,7 +25,7 @@ const ValidationContactForm = async (
     await ValidationSchema.validate(data, { abortEarly: false });
     return {};
   } catch (error) {
-    let newErr: ValidationErrors = {};
+    const newErr: ValidationErrors = {};
     if (error instanceof Yup.ValidationError) {
       error.inner.forEach((err) => {
         if (err.path) {

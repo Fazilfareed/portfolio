@@ -1,85 +1,61 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUp } from "lucide-react";
-import TypingName from "./Logo";
+import React from 'react';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  return (
-    <footer className="relative border-t border-border bg-bg-secondary/50 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
-          {/* Logo */}
-          {/* <div className="font-display text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-violet">
-            MOHOMAD FAZIL
-          </div> */}
-          <TypingName />
 
-          {/* Mini Nav */}
-          <div className="flex flex-wrap justify-center gap-6 text-sm font-medium text-text-secondary">
-            <a
-              href="#about"
-              className="hover:text-accent-cyan transition-colors"
-            >
-              About
-            </a>
-            <a
-              href="#projects"
-              className="hover:text-accent-cyan transition-colors"
-            >
-              Projects
-            </a>
-            <a
-              href="#experience"
-              className="hover:text-accent-cyan transition-colors"
-            >
-              Experience
-            </a>
-            <a
-              href="#contact"
-              className="hover:text-accent-cyan transition-colors"
-            >
-              Contact
-            </a>
+  return (
+    <footer className="border-t border-border bg-bg-secondary/40 py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-3">
+          <span className="w-8 h-8 rounded-lg bg-bg-card border border-border flex items-center justify-center font-display font-bold text-xs text-accent-primary">
+            {PROFILE.initials}
+          </span>
+          <div className="text-sm text-text-secondary">
+            <span className="font-medium text-text-primary">{PROFILE.name}</span>{' '}
+            · University of Jaffna · 2026
           </div>
         </div>
 
-        <div className="h-px w-full bg-border mb-8" />
-
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-text-secondary">
-            <p>
-              Designed & Built by{" "}
-              <span className="text-text-primary font-medium">Mohomad Fazil</span>{" "}
-              · 2026
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-colors"
+          >
+            <Github size={15} />
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-colors"
+          >
+            <Linkedin size={15} />
+          </a>
+          <a
+            href={`mailto:${PROFILE.email}`}
+            aria-label="Email"
+            className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-colors"
+          >
+            <Mail size={15} />
+          </a>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 transition-colors"
+          >
+            <ArrowUp size={15} />
+          </button>
+        </div>
       </div>
-
-      {/* Back to top button */}
-      <motion.button
-        initial={{
-          opacity: 0,
-        }}
-        whileInView={{
-          opacity: 1,
-        }}
-        viewport={{
-          margin: "0px 0px -200px 0px",
-        }}
-        onClick={scrollToTop}
-        className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-accent-cyan hover:border-accent-cyan hover:shadow-glow transition-all z-50 group"
-        aria-label="Back to top"
-      >
-        <ArrowUp
-          size={24}
-          className="group-hover:-translate-y-1 transition-transform"
-        />
-      </motion.button>
     </footer>
   );
 };

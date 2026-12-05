@@ -1,10 +1,6 @@
-
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-  './index.html',
-  './src/**/*.{js,ts,jsx,tsx}'
-],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
@@ -15,24 +11,23 @@ export default {
           card: 'var(--bg-card)',
         },
         accent: {
-          cyan: 'var(--accent-cyan)',
-          violet: 'var(--accent-violet)',
-          pink: 'var(--accent-pink)',
+          primary: 'var(--accent-primary)',
+          secondary: 'var(--accent-secondary)',
+          subtle: 'var(--accent-subtle)',
         },
         text: {
           primary: 'var(--text-primary)',
           secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
         },
         border: 'var(--border)',
       },
-      boxShadow: {
-        glow: 'var(--glow)',
-      },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Space Grotesk', 'sans-serif'],
-      }
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
     },
   },
   plugins: [],
-}
+};
