@@ -1,6 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+/**
+ * Architectural 3D Computational Wave-Mesh & CAD Cube Lattice.
+ * Reacts smoothly to scroll depth and pointer tilt without space/astronomy motifs.
+ */
 export const ThreeBackground: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -30,127 +34,94 @@ export const ThreeBackground: React.FC = () => {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      55,
+      50,
       window.innerWidth / window.innerHeight,
       0.1,
       100,
     );
-    camera.position.set(0, 0, 10);
+    camera.position.set(0, 2.2, 11);
 
-    // Soft circular particle sprite generated on an offscreen canvas
-    const spriteCanvas = document.createElement('canvas');
-    spriteCanvas.width = 64;
-    spriteCanvas.height = 64;
-    const sCtx = spriteCanvas.getContext('2d');
-    if (sCtx) {
-      const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.35, 'rgba(255,255,255,0.75)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      sCtx.fillStyle = grad;
-      sCtx.fillRect(0, 0, 64, 64);
-    }
-    const particleTexture = new THREE.CanvasTexture(spriteCanvas);
+    // 1. Dynamic 3D Computational Terrain / Wave Lattice
+    const segX = 48;
+    const segY = 36;
+    const planeGeo = new THREE.PlaneGeometry(34, 26, segX, segY);
+    planeGeo.rotateX(-Math.PI / 2.35);
 
-    // 1. Floating Aurora Particle Field
-    const particleCount = 1300;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
+    const basePositions = new Float32Array(
+      planeGeo.attributes.position.array.length,
+    );
+    basePositions.set(planeGeo.attributes.position.array);
 
-    const palette = [
-      new THREE.Color('#38bdf8'), // Sky
-      new THREE.Color('#818cf8'), // Indigo
-      new THREE.Color('#34d399'), // Emerald
+    const planeMat = new THREE.MeshBasicMaterial({
+      color: '#10b981',
+      wireframe: true,
+      transparent: true,
+      opacity: 0.14,
+    });
+    const waveMesh = new THREE.Mesh(planeGeo, planeMat);
+    waveMesh.position.set(0, -2.5, -3.5);
+    scene.add(waveMesh);
+
+    // 2. Crisp CAD Isometric Prism / Cube Lattice (EdgesGeometry)
+    const latticeGroup = new THREE.Group();
+    latticeGroup.position.set(3.8, 1.0, -1.0);
+    scene.add(latticeGroup);
+
+    const cubeSpecs = [
+      { size: 2.4, color: '#10b981', opacity: 0.32, pos: [0, 0, 0] as const },
+      { size: 1.55, color: '#14b8a6', opacity: 0.35, pos: [0, 0, 0] as const },
+      { size: 0.85, color: '#f59e0b', opacity: 0.42, pos: [0, 0, 0] as const },
+      { size: 0.65, color: '#10b981', opacity: 0.28, pos: [-2.4, 1.4, -1.2] as const },
+      { size: 0.5, color: '#f59e0b', opacity: 0.28, pos: [2.3, -1.3, 0.8] as const },
     ];
 
-    for (let i = 0; i < particleCount; i++) {
-      const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 32;
-      positions[i3 + 1] = (Math.random() - 0.5) * 36;
-      positions[i3 + 2] = (Math.random() - 0.5) * 24 - 2;
+    const edgeObjects: {
+      line: THREE.LineSegments;
+      geo: THREE.EdgesGeometry;
+      mat: THREE.LineBasicMaterial;
+      boxGeo: THREE.BoxGeometry;
+      speed: number;
+    }[] = [];
 
-      const c = palette[i % palette.length];
-      colors[i3] = c.r;
-      colors[i3 + 1] = c.g;
-      colors[i3 + 2] = c.b;
-    }
-
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const particlesMat = new THREE.PointsMaterial({
-      size: 0.14,
-      map: particleTexture,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.72,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
+    cubeSpecs.forEach((spec, idx) => {
+      const boxGeo = new THREE.BoxGeometry(spec.size, spec.size, spec.size);
+      const geo = new THREE.EdgesGeometry(boxGeo);
+      const mat = new THREE.LineBasicMaterial({
+        color: spec.color,
+        transparent: true,
+        opacity: spec.opacity,
+      });
+      const line = new THREE.LineSegments(geo, mat);
+      line.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+      line.rotation.set(idx * 0.45, idx * 0.6, 0);
+      latticeGroup.add(line);
+      edgeObjects.push({
+        line,
+        geo,
+        mat,
+        boxGeo,
+        speed: (idx % 2 === 0 ? 1 : -1) * (0.14 + idx * 0.04),
+      });
     });
-
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    scene.add(particles);
-
-    // 2. Sculptural Kinetic 3D Core (Hero + Scroll-Reactive)
-    const coreGroup = new THREE.Group();
-    coreGroup.position.set(3.4, 0.3, 0);
-    scene.add(coreGroup);
-
-    const outerGeo = new THREE.IcosahedronGeometry(2.35, 1);
-    const outerMat = new THREE.MeshBasicMaterial({
-      color: '#38bdf8',
-      wireframe: true,
-      transparent: true,
-      opacity: 0.22,
-    });
-    const outerMesh = new THREE.Mesh(outerGeo, outerMat);
-    coreGroup.add(outerMesh);
-
-    const innerGeo = new THREE.TorusKnotGeometry(1.1, 0.28, 96, 16);
-    const innerMat = new THREE.MeshBasicMaterial({
-      color: '#818cf8',
-      wireframe: true,
-      transparent: true,
-      opacity: 0.24,
-    });
-    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-    coreGroup.add(innerMesh);
-
-    const ringGeo = new THREE.TorusGeometry(3.15, 0.015, 12, 96);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: '#34d399',
-      transparent: true,
-      opacity: 0.28,
-    });
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI / 2.6;
-    ringMesh.rotation.y = Math.PI / 6;
-    coreGroup.add(ringMesh);
 
     // Theme synchronization
     const syncTheme = () => {
       const isDark = document.documentElement.classList.contains('dark');
       if (isDark) {
-        particlesMat.blending = THREE.AdditiveBlending;
-        particlesMat.opacity = 0.72;
-        outerMat.color.set('#38bdf8');
-        outerMat.opacity = 0.22;
-        innerMat.color.set('#818cf8');
-        innerMat.opacity = 0.24;
-        ringMat.color.set('#34d399');
-        ringMat.opacity = 0.28;
+        planeMat.color.set('#10b981');
+        planeMat.opacity = 0.14;
+        edgeObjects.forEach((obj, i) => {
+          obj.mat.color.set(i === 2 || i === 4 ? '#f59e0b' : '#10b981');
+          obj.mat.opacity = i === 2 ? 0.42 : 0.28;
+        });
       } else {
-        particlesMat.blending = THREE.NormalBlending;
-        particlesMat.opacity = 0.42;
-        outerMat.color.set('#0284c7');
-        outerMat.opacity = 0.16;
-        innerMat.color.set('#4f46e5');
-        innerMat.opacity = 0.16;
-        ringMat.color.set('#059669');
-        ringMat.opacity = 0.2;
+        planeMat.color.set('#059669');
+        planeMat.opacity = 0.12;
+        edgeObjects.forEach((obj, i) => {
+          obj.mat.color.set(i === 2 || i === 4 ? '#d97706' : '#059669');
+          obj.mat.opacity = i === 2 ? 0.34 : 0.22;
+        });
       }
-      particlesMat.needsUpdate = true;
     };
     syncTheme();
 
@@ -183,13 +154,13 @@ export const ThreeBackground: React.FC = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      // Adjust core position nicely on narrow screens
+
       if (window.innerWidth < 1024) {
-        coreGroup.position.x = 0.8;
-        coreGroup.scale.setScalar(0.75);
+        latticeGroup.position.x = 1.2;
+        latticeGroup.scale.setScalar(0.75);
       } else {
-        coreGroup.position.x = 3.4;
-        coreGroup.scale.setScalar(1);
+        latticeGroup.position.x = 3.8;
+        latticeGroup.scale.setScalar(1);
       }
     };
     handleResize();
@@ -206,32 +177,43 @@ export const ThreeBackground: React.FC = () => {
       frameId = requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
 
-      // Smooth interpolation
       currentPointer.x += (targetPointer.x - currentPointer.x) * 0.05;
       currentPointer.y += (targetPointer.y - currentPointer.y) * 0.05;
       currentScroll += (targetScroll - currentScroll) * 0.06;
 
       if (!prefersReducedMotion) {
-        particles.rotation.y = elapsed * 0.03 + currentPointer.x * 0.12;
-        particles.rotation.x = currentScroll * 0.65 + currentPointer.y * 0.08;
+        // Animate computational wave lattice vertices
+        const posAttr = planeGeo.attributes.position as THREE.BufferAttribute;
+        const arr = posAttr.array as Float32Array;
+        const waveAmp = 0.55 + currentScroll * 0.45;
+        for (let i = 0; i < arr.length; i += 3) {
+          const bx = basePositions[i];
+          const bz = basePositions[i + 2];
+          arr[i + 1] =
+            basePositions[i + 1] +
+            Math.sin(bx * 0.38 + elapsed * 0.9 + currentScroll * 4) *
+              Math.cos(bz * 0.35 + elapsed * 0.7) *
+              waveAmp;
+        }
+        posAttr.needsUpdate = true;
 
-        outerMesh.rotation.x = elapsed * 0.14 + currentScroll * 2.2;
-        outerMesh.rotation.y = elapsed * 0.2 + currentPointer.x * 0.4;
+        // Rotate isometric CAD cubes cleanly
+        edgeObjects.forEach((obj) => {
+          obj.line.rotation.x += obj.speed * 0.009;
+          obj.line.rotation.y += obj.speed * 0.012;
+        });
 
-        innerMesh.rotation.x = -elapsed * 0.22 + currentPointer.y * 0.35;
-        innerMesh.rotation.y = elapsed * 0.28 + currentScroll * 3.0;
+        const baseX = window.innerWidth < 1024 ? 1.2 : 3.8;
+        latticeGroup.position.x = baseX - Math.sin(currentScroll * Math.PI) * 5.4;
+        latticeGroup.position.y = 1.0 - currentScroll * 1.4;
+        latticeGroup.rotation.y = currentPointer.x * 0.35 + currentScroll * 2.4;
+        latticeGroup.rotation.x = currentPointer.y * 0.25 + currentScroll * 1.1;
 
-        ringMesh.rotation.z = elapsed * 0.12 + currentScroll * 1.5;
-
-        // Scroll-driven spatial journey for the 3D core & camera
-        const baseX = window.innerWidth < 1024 ? 0.8 : 3.4;
-        coreGroup.position.x = baseX - Math.sin(currentScroll * Math.PI) * 5.2;
-        coreGroup.position.y = 0.3 - currentScroll * 2.2;
-        coreGroup.position.z = -currentScroll * 5.0;
-
-        camera.position.x = currentPointer.x * 0.45;
-        camera.position.y = currentPointer.y * 0.3 - currentScroll * 2.4;
-        camera.position.z = 10 - currentScroll * 2.8;
+        // Subtle camera glide
+        camera.position.x = currentPointer.x * 0.5;
+        camera.position.y = 2.2 + currentPointer.y * 0.35 - currentScroll * 1.2;
+        camera.position.z = 11 - currentScroll * 2.2;
+        camera.lookAt(0, -0.4, -1.5);
       }
 
       renderer.render(scene, camera);
@@ -246,15 +228,13 @@ export const ThreeBackground: React.FC = () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
 
-      particlesGeo.dispose();
-      particlesMat.dispose();
-      particleTexture.dispose();
-      outerGeo.dispose();
-      outerMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
+      planeGeo.dispose();
+      planeMat.dispose();
+      edgeObjects.forEach((obj) => {
+        obj.boxGeo.dispose();
+        obj.geo.dispose();
+        obj.mat.dispose();
+      });
       renderer.dispose();
 
       if (renderer.domElement.parentNode === container) {
