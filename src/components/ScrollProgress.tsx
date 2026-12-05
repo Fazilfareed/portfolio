@@ -11,7 +11,7 @@ export const ScrollProgress: React.FC = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-primary to-accent-secondary origin-left z-[60]"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-accent-primary via-accent-secondary to-accent-tertiary origin-left z-[60]"
       style={{ scaleX }}
     />
   );

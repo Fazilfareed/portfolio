@@ -13,6 +13,7 @@ export default {
         accent: {
           primary: 'var(--accent-primary)',
           secondary: 'var(--accent-secondary)',
+          tertiary: 'var(--accent-tertiary)',
           subtle: 'var(--accent-subtle)',
         },
         text: {

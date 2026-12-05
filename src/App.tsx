@@ -1,5 +1,6 @@
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
+import { ThreeBackground } from './components/ThreeBackground';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Research } from './components/Research';
@@ -12,11 +13,12 @@ import { Footer } from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary selection:bg-accent-subtle selection:text-accent-primary">
+    <div className="relative min-h-screen bg-bg-primary text-text-primary selection:bg-accent-subtle selection:text-accent-primary">
+      <ThreeBackground />
       <ScrollProgress />
       <Navbar />
 
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Research />
@@ -27,7 +29,9 @@ export function App() {
         <Contact />
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }
