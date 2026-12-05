@@ -30,7 +30,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const rotateX = useSpring(rotateXRaw, { stiffness: 260, damping: 24 });
   const rotateY = useSpring(rotateYRaw, { stiffness: 260, damping: 24 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.06) 45%, transparent 80%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(16, 185, 129, 0.13), rgba(245, 158, 11, 0.05) 45%, transparent 80%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();

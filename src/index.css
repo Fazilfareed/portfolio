@@ -9,31 +9,31 @@
 /* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
 
 :root {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #eef2ff;
-  --bg-card: rgba(255, 255, 255, 0.82);
-  --accent-primary: #0284c7;
-  --accent-secondary: #4f46e5;
-  --accent-tertiary: #059669;
-  --accent-subtle: rgba(2, 132, 199, 0.1);
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border: rgba(15, 23, 42, 0.09);
+  --bg-primary: #f5f5f4;
+  --bg-secondary: #e7e5e4;
+  --bg-card: rgba(255, 255, 255, 0.86);
+  --accent-primary: #059669;
+  --accent-secondary: #0f766e;
+  --accent-tertiary: #d97706;
+  --accent-subtle: rgba(5, 150, 105, 0.1);
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border: rgba(24, 24, 27, 0.1);
 }
 
 .dark {
-  --bg-primary: #050816;
-  --bg-secondary: #0b1121;
-  --bg-card: rgba(13, 19, 38, 0.72);
-  --accent-primary: #38bdf8;
-  --accent-secondary: #818cf8;
-  --accent-tertiary: #34d399;
-  --accent-subtle: rgba(56, 189, 248, 0.12);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border: rgba(148, 163, 184, 0.14);
+  --bg-primary: #0c0d10;
+  --bg-secondary: #14161c;
+  --bg-card: rgba(20, 22, 28, 0.78);
+  --accent-primary: #10b981;
+  --accent-secondary: #14b8a6;
+  --accent-tertiary: #f59e0b;
+  --accent-subtle: rgba(16, 185, 129, 0.12);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
 }
 
 html {
@@ -69,17 +69,19 @@ h4,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-tertiary));
   border-radius: 9999px;
 }
 
-/* Subtle dot grid */
+/* Subtle architectural grid */
 .bg-dot-grid {
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Luminous glass surface */
+/* Smoked glass surface */
 .glass-surface {
   background: var(--bg-card);
   backdrop-filter: blur(16px);
