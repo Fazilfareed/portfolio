@@ -1,205 +1,184 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Menu, X } from "lucide-react";
-import { useTheme } from "../hooks/useTheme";
-import TypingName from "./Logo";
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sun, Moon, Menu, X, FileText } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
+import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
-  {
-    name: "Home",
-    href: "#home",
-  },
-  {
-    name: "About",
-    href: "#about",
-  },
-  {
-    name: "Skills",
-    href: "#skills",
-  },
-  {
-    name: "Research",
-    href: "#research",
-  },
-  {
-    name: "Projects",
-    href: "#projects",
-  },
-  {
-    name: "Experience",
-    href: "#experience",
-  },
-  {
-    name: "Achievements",
-    href: "#achievements",
-  },
-  {
-    name: "Contact",
-    href: "#contact",
-  },
+  { name: 'About', href: '#about' },
+  { name: 'Research', href: '#research' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState('home');
   const { theme, toggleTheme } = useTheme();
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-50% 0px -50% 0px",
-      threshold: 0,
-    };
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
+    const sections = ['home', ...NAV_LINKS.map((l) => l.href.slice(1))];
     const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions,
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
     );
-    NAV_LINKS.forEach((link) => {
-      const element = document.querySelector(link.href);
-      if (element) observer.observe(element);
+
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
     });
     return () => observer.disconnect();
   }, []);
-  const scrollToSection = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
+
+  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-      });
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
       setIsMobileMenuOpen(false);
     }
   };
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-bg-primary/70 backdrop-blur-md border-b border-border shadow-glow" : "bg-transparent"}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-bg-primary/80 backdrop-blur-xl border-b border-border'
+          : 'bg-transparent'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="#home" onClick={(e) => scrollToSection(e, "#home")}>
-            <TypingName />
+          {/* Brand Monogram */}
+          <a
+            href="#home"
+            onClick={(e) => scrollTo(e, '#home')}
+            className="flex items-center gap-2.5 group"
+          >
+            <span className="w-8 h-8 rounded-lg bg-bg-card border border-border flex items-center justify-center font-display font-bold text-sm text-accent-primary group-hover:border-accent-primary/60 transition-colors">
+              {PROFILE.initials}
+            </span>
+            <span className="font-display font-semibold text-base text-text-primary tracking-tight">
+              Mohomad Fazil
+            </span>
           </a>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-4">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors relative group ${activeSection === link.href.substring(1) ? "text-accent-cyan" : "text-text-secondary hover:text-text-primary"}`}
-              >
-                {link.name}
-                {activeSection === link.href.substring(1) && (
-                  <motion.div
-                    layoutId="activeSection"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent-cyan shadow-[0_0_8px_var(--accent-cyan)]"
-                  />
-                )}
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left opacity-50" />
-              </a>
-            ))}
-
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full text-text-secondary hover:text-accent-cyan transition-colors ml-4"
-              aria-label="Toggle theme"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={theme}
-                  initial={{
-                    y: -20,
-                    opacity: 0,
-                    rotate: -90,
-                  }}
-                  animate={{
-                    y: 0,
-                    opacity: 1,
-                    rotate: 0,
-                  }}
-                  exit={{
-                    y: 20,
-                    opacity: 0,
-                    rotate: 90,
-                  }}
-                  transition={{
-                    duration: 0.2,
-                  }}
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => scrollTo(e, link.href)}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors relative ${
+                    isActive
+                      ? 'text-text-primary'
+                      : 'text-text-secondary hover:text-text-primary'
+                  }`}
                 >
-                  {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-                </motion.div>
-              </AnimatePresence>
-            </button>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-lg bg-bg-secondary border border-border -z-10"
+                    />
+                  )}
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center md:hidden space-x-4">
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center gap-2">
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-bg-card border border-border text-text-primary hover:border-accent-primary/60 transition-colors"
+            >
+              <FileText size={14} className="text-accent-primary" />
+              Resume
+            </a>
             <button
               onClick={toggleTheme}
-              className="p-2 text-text-secondary hover:text-accent-cyan"
+              className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-colors"
+              aria-label="Toggle theme"
             >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-secondary"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-text-primary p-2"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="w-9 h-9 rounded-lg bg-bg-card border border-border flex items-center justify-center text-text-primary"
+              aria-label="Toggle menu"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Dropdown */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{
-              x: "100%",
-            }}
-            animate={{
-              x: 0,
-            }}
-            exit={{
-              x: "100%",
-            }}
-            transition={{
-              type: "spring",
-              damping: 25,
-              stiffness: 200,
-            }}
-            className="fixed inset-y-0 right-0 w-64 bg-bg-secondary/95 backdrop-blur-xl border-l border-border shadow-2xl md:hidden flex flex-col pt-20 px-6 z-40"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden bg-bg-primary/95 backdrop-blur-xl border-b border-border px-4 py-4 space-y-1"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
-                className={`py-4 text-lg font-medium border-b border-border/50 ${activeSection === link.href.substring(1) ? "text-accent-cyan" : "text-text-secondary"}`}
+                onClick={(e) => scrollTo(e, link.href)}
+                className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  activeSection === link.href.slice(1)
+                    ? 'bg-bg-secondary text-accent-primary'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
               >
                 {link.name}
               </a>
             ))}
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-lg text-sm font-medium bg-accent-primary text-bg-primary"
+            >
+              <FileText size={15} />
+              View Resume (PDF)
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

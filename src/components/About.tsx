@@ -1,228 +1,163 @@
-import React, { useEffect, useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-const STATS = [
-  {
-    label: "CGPA",
-    value: 3.78,
-    suffix: " / 4.0",
-    icon: "🎓",
-    isFloat: true,
-  },
-  {
-    label: "Projects Built",
-    value: 8,
-    suffix: "+",
-    icon: "📦",
-    isFloat: false,
-  },
-  {
-    label: "First Runner-Up",
-    value: 1,
-    suffix: "",
-    icon: "🏆",
-    isFloat: false,
-  },
-  {
-    label: "Python Mentor",
-    value: 2,
-    suffix: "×",
-    icon: "👨‍🏫",
-    isFloat: false,
-  },
-];
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  GraduationCap,
+  Globe,
+  UserCheck,
+  ChevronDown,
+  Mail,
+  Phone,
+} from 'lucide-react';
+import { EDUCATION, PROFILE, REFEREES } from '../data/portfolioData';
 
-const CountUp: React.FC<{
-  end: number;
-  isFloat?: boolean;
-  duration?: number;
-}> = ({ end, isFloat = false, duration = 2 }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    once: true,
-    margin: "-50px",
-  });
-  useEffect(() => {
-    if (!isInView) return;
-    let startTime: number;
-    let animationFrame: number;
-    const updateCount = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      // Ease out quad
-      const easeProgress = progress * (2 - progress);
-      const currentCount = easeProgress * end;
-      setCount(currentCount);
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(updateCount);
-      } else {
-        setCount(end);
-      }
-    };
-    animationFrame = requestAnimationFrame(updateCount);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [end, duration, isInView]);
-  return (
-    <span ref={ref}>{isFloat ? count.toFixed(2) : Math.floor(count)}</span>
-  );
-};
 export const About: React.FC = () => {
+  const [showReferees, setShowReferees] = useState(false);
+
   return (
-    <section id="about" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 border-t border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            margin: "-100px",
-          }}
-          className="mb-16"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          className="mb-12"
         >
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary flex items-center gap-4">
-            <span className="text-accent-cyan font-mono text-xl">01.</span>
-            About Me
-            <div className="h-px bg-border flex-grow ml-4 max-w-xs" />
+          <span className="text-xs font-mono uppercase tracking-widest text-accent-primary">
+            01 / Background
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary mt-2">
+            About &amp; Academic Foundation
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left: Image & Status */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Portrait & Bio Card */}
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.9,
-            }}
-            whileInView={{
-              opacity: 1,
-              scale: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            className="lg:col-span-4 flex flex-col items-center"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-bg-card border border-border flex flex-col justify-between gap-6"
           >
-            <div className="relative group">
-              {/* Hexagon Frame */}
-              <div
-                className="w-65 h-95 bg-bg-secondary relative z-10 flex items-center justify-center overflow-hidden transition-transform duration-500 group-hover:scale-105"
-                style={{
-                  clipPath:
-                    "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-cyan/20 to-accent-violet/20 z-20 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500" />
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-accent-primary/20 to-bg-secondary border border-border overflow-hidden shrink-0">
                 <img
                   src="/front_view_profile.png"
-                  alt="Profile"
-                  className="w-full h-full object-cover"
+                  alt="Mohomad Fazil"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
-
-              {/* Glowing background outline */}
-              <div
-                className="absolute inset-[-4px] bg-gradient-to-br from-accent-cyan to-accent-violet z-0 opacity-50 blur-md group-hover:opacity-100 transition-opacity duration-500"
-                style={{
-                  clipPath:
-                    "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                }}
-              />
+              <div className="space-y-3 text-text-secondary text-sm sm:text-base leading-relaxed">
+                {PROFILE.bio.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </div>
 
-            <div className="mt-8 px-4 py-2 rounded-full bg-bg-card border border-border shadow-glow flex items-center gap-2 text-sm font-medium">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-              </span>
-              Open to Opportunities
+            {/* Languages Bar */}
+            <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-text-muted">
+                <Globe size={14} className="text-accent-primary" />
+                Languages
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {PROFILE.languages.map((lang) => (
+                  <span
+                    key={lang.name}
+                    className="px-3 py-1 rounded-lg bg-bg-secondary border border-border text-xs font-medium text-text-primary"
+                  >
+                    {lang.name}{' '}
+                    <span className="text-text-muted">· {lang.level}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
 
-          {/* Right: Bio & Stats */}
-          <div className="lg:col-span-8 space-y-8">
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              className="text-text-secondary text-lg leading-relaxed space-y-4"
-            >
-              <p>
-                I'm a Computer Science undergraduate passionate about building
-                systems that think — from hybrid ML/DL intrusion detection
-                models for IoT networks to full-stack finance applications.
-              </p>
-              <p>
-                I mentor students, compete in coding contests, and lead teams.
-                My approach combines academic rigor with practical engineering
-                to solve complex problems efficiently.
-              </p>
-
-              <div className="pt-2">
-                <p className="text-sm text-text-secondary mb-2">Languages</p>
-
-                <div className="flex flex-wrap gap-3">
-                  <span className="px-3 py-1 rounded-full bg-bg-card border border-border text-sm">
-                    English • Fluent
+          {/* Education & Referees Bento Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ delay: 0.08 }}
+            className="lg:col-span-5 flex flex-col gap-4"
+          >
+            {EDUCATION.map((edu) => (
+              <div
+                key={edu.degree}
+                className="p-5 sm:p-6 rounded-2xl bg-bg-card border border-border space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent-primary">
+                    <GraduationCap size={14} />
+                    {edu.period}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-bg-card border border-border text-sm">
-                    Sinhala • Native
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-bg-card border border-border text-sm">
-                    Tamil • Conversational
+                  <span className="text-xs font-mono text-text-muted">
+                    {edu.institution}
                   </span>
                 </div>
+                <h3 className="font-display text-lg font-semibold text-text-primary">
+                  {edu.degree}
+                </h3>
+                <div className="text-xs font-medium text-accent-secondary">
+                  {edu.highlights}
+                </div>
+                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                  {edu.details}
+                </p>
               </div>
-            </motion.div>
+            ))}
 
-            {/* Stat Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
-              {STATS.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{
-                    opacity: 0,
-                    y: 20,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    delay: index * 0.1,
-                  }}
-                  className="p-4 rounded-xl bg-bg-card border border-border hover:border-accent-cyan/50 hover:shadow-glow transition-all group"
-                >
-                  <div className="text-2xl mb-2 group-hover:scale-110 transition-transform origin-left">
-                    {stat.icon}
-                  </div>
-                  <div className="font-display text-2xl font-bold text-text-primary">
-                    <CountUp end={stat.value} isFloat={stat.isFloat} />
-                    <span className="text-accent-cyan">{stat.suffix}</span>
-                  </div>
-                  <div className="text-xs text-text-secondary mt-1">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
+            {/* Academic Referees Accordion */}
+            <div className="rounded-2xl bg-bg-card border border-border overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setShowReferees((v) => !v)}
+                className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg-secondary/50 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-text-primary">
+                  <UserCheck size={16} className="text-accent-primary" />
+                  Academic Referees ({REFEREES.length})
+                </span>
+                <ChevronDown
+                  size={16}
+                  className={`text-text-muted transition-transform ${
+                    showReferees ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {showReferees && (
+                <div className="px-5 pb-5 pt-2 border-t border-border space-y-4">
+                  {REFEREES.map((ref) => (
+                    <div key={ref.email} className="space-y-1 text-xs">
+                      <div className="font-semibold text-text-primary text-sm">
+                        {ref.name}
+                      </div>
+                      <div className="text-text-secondary">
+                        {ref.role}, {ref.institution}
+                      </div>
+                      <div className="flex flex-wrap gap-4 pt-1 text-text-muted font-mono">
+                        <a
+                          href={`mailto:${ref.email}`}
+                          className="inline-flex items-center gap-1 hover:text-accent-primary transition-colors"
+                        >
+                          <Mail size={12} />
+                          {ref.email}
+                        </a>
+                        <a
+                          href={`tel:${ref.phone}`}
+                          className="inline-flex items-center gap-1 hover:text-accent-primary transition-colors"
+                        >
+                          <Phone size={12} />
+                          {ref.phone}
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
