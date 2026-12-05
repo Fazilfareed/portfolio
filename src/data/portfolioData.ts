@@ -27,16 +27,16 @@ export const PROFILE = {
   initials: 'MF',
   headline: 'Computer Science Undergraduate, AI/ML Researcher & Full-Stack Engineer',
   heroSummary:
-    'Building intelligent systems at the intersection of hybrid ML/DL security, autonomous AI agents, and production-grade web & mobile software.',
+    'Building intelligent systems at the intersection of hybrid ML/DL security, AI automation, and production-grade web & mobile software.',
   bio: [
-    "I'm a final-year Computer Science (Hons) undergraduate at the University of Jaffna with a 3.78/4.0 CGPA and a strong foundation in machine learning, algorithms, networking, and full-stack software engineering.",
-    'My work spans from researching Particle Swarm Optimization-enhanced hybrid ML/DL intrusion detection for resource-constrained IoT networks to shipping framework-free durable AI agent runtimes, multi-protocol caching infrastructure, and production web & mobile applications.',
+    "I'm a Computer Science (Hons) undergraduate at the University of Jaffna with a 3.64/4.0 CGPA and a strong foundation in machine learning, algorithms, networking, and full-stack software engineering.",
+    'My work spans from researching Particle Swarm Optimization-enhanced hybrid ML/DL intrusion detection for resource-constrained IoT networks to shipping custom MCP servers, AI voice scheduling agents, multi-protocol caching infrastructure, and production web & mobile applications.',
     'Beyond code, I mentor undergraduate students as a Python Practical Assistant, compete in algorithmic contests like IEEE Xtreme and UOJ Coders, and lead campus tech & community initiatives.',
   ],
   location: 'No. 8B, Rathwaththa Mawatha, Badulla, Sri Lanka',
   shortLocation: 'Badulla / Jaffna, Sri Lanka',
   university: 'University of Jaffna',
-  cgpa: '3.78 / 4.0',
+  cgpa: '3.64 / 4.0',
   credits: '73 Credits',
   email: 'fazilfrd9@gmail.com',
   phone: '+94 72 975 5982',
@@ -51,8 +51,8 @@ export const PROFILE = {
     { name: 'Tamil', level: 'Fluent' },
   ],
   metrics: [
-    { value: '3.78', suffix: '/4.0', label: 'BSc (Hons) CGPA' },
-    { value: '16+', suffix: '', label: 'Projects Engineered' },
+    { value: '3.64', suffix: '/4.0', label: 'BSc (Hons) CGPA' },
+    { value: '15+', suffix: '', label: 'Projects Engineered' },
     { value: '1st', suffix: ' Runner-Up', label: 'UOJ Coders v4.0' },
     { value: '2×', suffix: '', label: 'Python Practical Assistant' },
   ],
@@ -64,8 +64,8 @@ export const FOCUS_AREAS = [
     detail: 'PSO-enhanced Random Forest, CNN & LSTM hybrid IDS for edge networks.',
   },
   {
-    title: 'AI Agents & MCP',
-    detail: 'Durable agent runtimes, custom MCP servers, RAG pipelines & voice AI.',
+    title: 'AI Automation & MCP',
+    detail: 'Custom MCP servers, local RAG pipelines & Vapi/n8n voice scheduling.',
   },
   {
     title: 'Full-Stack & Mobile',
@@ -140,24 +140,6 @@ export const PROJECTS: ProjectItem[] = [
       'Evaluated for resource-constrained IoT network traffic classification',
     ],
     tech: ['Python', 'Random Forest', 'CNN', 'LSTM', 'PSO', 'Scikit-learn'],
-  },
-  {
-    id: 'adversarial-agent-runtime',
-    title: 'Adversarial Agent Runtime (Framework-Free)',
-    year: '2026',
-    category: 'AI & Agents',
-    featured: true,
-    role: 'Systems & AI Engineer',
-    summary:
-      'Durable, chaos-proof LLM agent runtime built purely in Python stdlib to survive kill -9 crashes, enforce idempotency, and bound context budgets.',
-    description:
-      'Hand-rolled agent runtime engineered from scratch without external agent frameworks to operate reliably against unreliable or adversarial mock LLM servers.',
-    highlights: [
-      'Append-only SQLite event_log for transactional durability & process recovery (agent resume)',
-      'Exactly-once side effects enforced via UNIQUE(idempotency_key) constraints',
-      'Hard 8,000-token context budget ceiling with intelligent head-and-tail compaction across 40+ turns',
-    ],
-    tech: ['Python', 'SQLite', 'urllib', 'pytest', 'mypy', 'ruff'],
   },
   {
     id: 'mmuoj-portal',
@@ -260,6 +242,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Multiple PDF Chat (Local RAG Assistant)',
     year: '2026',
     category: 'AI & Agents',
+    featured: true,
     role: 'ML Engineer',
     summary:
       'Containerized Streamlit & LangChain RAG application for conversational Q&A across multiple PDFs using HuggingFace embeddings and FAISS.',
@@ -278,6 +261,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Extensible Custom MCP Server',
     year: '2026',
     category: 'AI & Agents',
+    featured: true,
     role: 'Backend & Tooling Engineer',
     summary:
       'Modular Model Context Protocol (MCP) server built from scratch in Python with clean separation between protocol transport and tool handlers.',
@@ -291,44 +275,11 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['Python', 'MCP', 'Clean Architecture'],
   },
   {
-    id: 'faloans',
-    title: 'FaLoans — Personal Loan Management System',
-    year: '2026',
-    category: 'Full-Stack',
-    role: 'Full-Stack Architect',
-    summary:
-      'Sri Lanka-tailored loan & repayment ledger built in TypeScript with Zustand, Recharts analytics, JWT auth, PDFKit statements, and Twilio SMS.',
-    description:
-      'Monorepo full-stack platform designed for single-lender tracking in LKR with +94 phone and Sri Lankan NIC validation, automated cron reminders, interactive Recharts dashboards, and printable PDF loan schedules.',
-    highlights: [
-      'Shared TypeScript workspace for LKR formatting, +94 & Sri Lankan NIC validation',
-      'Express + MongoDB API secured with JWT refresh tokens, Helmet & rate limiting',
-      'Automated node-cron reminders, Twilio SMS alerts & PDFKit statement generation',
-    ],
-    tech: ['React', 'TypeScript', 'Zustand', 'Recharts', 'Node.js', 'MongoDB', 'Twilio'],
-  },
-  {
-    id: 'breezz-digime',
-    title: 'Breezz / DigiMe — Digital Profile & Wallet Platform',
-    year: '2026',
-    category: 'Full-Stack',
-    role: 'Frontend & Product Engineer',
-    summary:
-      'Streamlined digital profile sharing app featuring QR code sharing, analytics tracking, AI bio generation, and Apple/Google Wallet passes.',
-    description:
-      'Modern profile builder allowing professionals to create rich digital identity cards, share via dynamic QR codes or custom URLs, monitor scan/view analytics, and export wallet passes.',
-    highlights: [
-      'Built with React 18, TypeScript, Radix UI, React Query & Supabase',
-      'QR code generation, profile analytics (PostHog), and Zod-validated forms',
-      'Gemini AI bio generator architecture & Apple/Google Wallet pass integration',
-    ],
-    tech: ['React', 'TypeScript', 'Supabase', 'Radix UI', 'Tailwind CSS', 'Vitest'],
-  },
-  {
     id: 'dental-clinic',
     title: 'Dental Clinic Portal + Telegram Booking Bot',
     year: '2026',
     category: 'Full-Stack',
+    featured: true,
     role: 'Frontend Developer',
     summary:
       'Responsive clinic web app with real-time Asia/Colombo open/closed clinic status and direct appointment booking via Telegram bot.',
@@ -394,22 +345,6 @@ export const PROJECTS: ProjectItem[] = [
       'Edge-first design minimizing cloud latency on production lines',
     ],
     tech: ['Python', 'Machine Learning', 'Edge Computing', 'Docker', 'Ubuntu WSL'],
-  },
-  {
-    id: 'ccaf-mock',
-    title: 'CCAF Mock Exam Simulator',
-    year: '2026',
-    category: 'Systems & Networking',
-    role: 'Frontend Developer',
-    summary:
-      'Zero-dependency browser-based timed exam simulator with 145 deduplicated questions weighted across 5 certification domains.',
-    description:
-      'Self-contained single-file web application supporting configurable question counts, multi-select grading, scaled 1000-point domain scoring, and instant rationale review.',
-    highlights: [
-      '145-question deduplicated JSON bank parsed from certification study guides',
-      'Weighted domain scoring (D1–D5) with countdown timer and auto-submit',
-    ],
-    tech: ['HTML5', 'CSS3', 'Vanilla JS', 'JSON'],
   },
   {
     id: 'todo-mobile',
@@ -481,7 +416,7 @@ export const EDUCATION = [
     degree: 'Bachelor of Science (Hons) in Computer Science',
     institution: 'University of Jaffna',
     period: 'Jun 2022 – Present',
-    highlights: 'CGPA: 3.78 / 4.0 · 73 Credits Completed',
+    highlights: 'CGPA: 3.64 / 4.0 · 73 Credits Completed',
     details:
       'Focus on Machine Learning, Algorithms, Computer Networks, Operating Systems, Software Engineering, and IoT Security Research.',
   },
@@ -596,7 +531,7 @@ export const SKILL_GROUPS = [
   },
   {
     title: 'Databases & Infrastructure',
-    items: ['MongoDB', 'MySQL', 'PostgreSQL (Prisma)', 'Supabase', 'SQLite', 'Docker'],
+    items: ['MongoDB', 'MySQL', 'PostgreSQL (Prisma)', 'Docker'],
   },
   {
     title: 'Tools, Testing & Simulators',
@@ -622,22 +557,5 @@ export const SKILL_GROUPS = [
       'Academic Mentoring',
       'Project Management',
     ],
-  },
-];
-
-export const REFEREES = [
-  {
-    name: 'Dr. K. Thabotharan',
-    role: 'Senior Lecturer, Dept. of Computer Science',
-    institution: 'Faculty of Science, University of Jaffna',
-    email: 'thabo@univ.jfn.ac.lk',
-    phone: '0773151587',
-  },
-  {
-    name: 'Dr. (Ms.) J. Samantha Tharani',
-    role: 'Senior Lecturer, Dept. of Computer Science',
-    institution: 'Faculty of Science, University of Jaffna',
-    email: 'samantha@univ.jfn.ac.lk',
-    phone: '0763692831',
   },
 ];

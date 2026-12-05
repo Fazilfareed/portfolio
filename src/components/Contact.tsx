@@ -13,6 +13,7 @@ import {
 import validationContactForm from '../../utils/validationContactForm';
 import { submitContactForm } from '../../services/ContactServices';
 import { PROFILE } from '../data/portfolioData';
+import { SectionHeader, SpotlightCard } from './MotionPrimitives';
 
 export const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,45 +92,36 @@ export const Contact: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 border-t border-border">
+    <section id="contact" className="py-24 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          className="mb-12"
-        >
-          <span className="text-xs font-mono uppercase tracking-widest text-accent-primary">
-            07 / Contact
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary mt-2">
-            Let&apos;s Work Together
-          </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-2xl">
-            Open to software engineering internships, AI/ML research
-            collaborations, and freelance full-stack builds.
-          </p>
-        </motion.div>
+        <SectionHeader
+          index="07"
+          eyebrow="Contact"
+          title="Let's Work Together"
+          description="Open to software engineering internships, AI/ML research collaborations, and full-stack product builds."
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Direct Contact Details */}
           <div className="lg:col-span-5 space-y-4">
-            {contactMethods.map((item) => {
+            {contactMethods.map((item, idx) => {
               const Icon = item.icon;
               const inner = (
-                <div className="p-5 rounded-2xl bg-bg-card border border-border flex items-start gap-4 hover:border-accent-primary/50 transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-bg-secondary border border-border flex items-center justify-center shrink-0">
-                    <Icon size={18} className="text-accent-primary" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-mono text-text-muted">
-                      {item.label}
+                <SpotlightCard delay={idx * 0.06} className="p-5">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-accent-subtle border border-accent-primary/25 flex items-center justify-center shrink-0">
+                      <Icon size={18} className="text-accent-primary" />
                     </div>
-                    <div className="text-sm font-medium text-text-primary mt-0.5 break-words">
-                      {item.value}
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono text-text-muted">
+                        {item.label}
+                      </div>
+                      <div className="text-sm font-medium text-text-primary mt-0.5 break-words">
+                        {item.value}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </SpotlightCard>
               );
 
               return item.href ? (
@@ -141,164 +133,166 @@ export const Contact: React.FC = () => {
               );
             })}
 
-            <div className="p-5 rounded-2xl bg-bg-card border border-border flex items-center justify-between">
-              <span className="text-sm font-medium text-text-secondary">
-                Connect on socials
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="w-9 h-9 rounded-lg bg-bg-secondary border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-colors"
-                >
-                  <Github size={16} />
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="w-9 h-9 rounded-lg bg-bg-secondary border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-colors"
-                >
-                  <Linkedin size={16} />
-                </a>
+            <SpotlightCard delay={0.18} className="p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-text-secondary">
+                  Connect on socials
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="w-9 h-9 rounded-lg bg-bg-secondary border border-border flex items-center justify-center text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 transition-colors"
+                  >
+                    <Github size={16} />
+                  </a>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-9 h-9 rounded-lg bg-bg-secondary border border-border flex items-center justify-center text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 transition-colors"
+                  >
+                    <Linkedin size={16} />
+                  </a>
+                </div>
               </div>
-            </div>
+            </SpotlightCard>
           </div>
 
           {/* Right: Contact Form */}
           <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="p-6 sm:p-8 rounded-2xl bg-bg-card border border-border space-y-5"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <SpotlightCard delay={0.1} className="p-6 sm:p-8">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="name"
+                      className="text-xs font-medium text-text-secondary"
+                    >
+                      Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary/80 border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors"
+                    />
+                    {errors.name && (
+                      <p className="text-xs text-red-400">{errors.name}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="email"
+                      className="text-xs font-medium text-text-secondary"
+                    >
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary/80 border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors"
+                    />
+                    {errors.email && (
+                      <p className="text-xs text-red-400">{errors.email}</p>
+                    )}
+                  </div>
+                </div>
+
                 <div className="space-y-1.5">
                   <label
-                    htmlFor="name"
+                    htmlFor="subject"
                     className="text-xs font-medium text-text-secondary"
                   >
-                    Name
+                    Subject
                   </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
+                  <select
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors"
-                  />
-                  {errors.name && (
-                    <p className="text-xs text-red-400">{errors.name}</p>
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary/80 border border-border text-sm text-text-primary focus:outline-none focus:border-accent-primary transition-colors"
+                  >
+                    <option value="">Select a subject</option>
+                    <option value="Internship Opportunity">
+                      Internship Opportunity
+                    </option>
+                    <option value="Research">Research Collaboration</option>
+                    <option value="Collaboration">Project / Engineering</option>
+                    <option value="General">General Inquiry</option>
+                  </select>
+                  {errors.subject && (
+                    <p className="text-xs text-red-400">{errors.subject}</p>
                   )}
                 </div>
 
                 <div className="space-y-1.5">
                   <label
-                    htmlFor="email"
+                    htmlFor="message"
                     className="text-xs font-medium text-text-secondary"
                   >
-                    Email
+                    Message
                   </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    value={formData.message}
                     onChange={handleChange}
-                    placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors"
+                    placeholder="Tell me about your project or opportunity..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary/80 border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors resize-none"
                   />
-                  {errors.email && (
-                    <p className="text-xs text-red-400">{errors.email}</p>
+                  {errors.message && (
+                    <p className="text-xs text-red-400">{errors.message}</p>
                   )}
                 </div>
-              </div>
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="subject"
-                  className="text-xs font-medium text-text-secondary"
-                >
-                  Subject
-                </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border text-sm text-text-primary focus:outline-none focus:border-accent-primary transition-colors"
-                >
-                  <option value="">Select a subject</option>
-                  <option value="Internship Opportunity">
-                    Internship Opportunity
-                  </option>
-                  <option value="Research">Research Collaboration</option>
-                  <option value="Collaboration">Project / Engineering</option>
-                  <option value="General">General Inquiry</option>
-                </select>
-                {errors.subject && (
-                  <p className="text-xs text-red-400">{errors.subject}</p>
+                {status !== 'idle' && (
+                  <div
+                    className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${
+                      status === 'success'
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                        : 'bg-red-500/10 border-red-500/30 text-red-400'
+                    }`}
+                  >
+                    {status === 'success' ? (
+                      <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                    )}
+                    <span>{statusMessage}</span>
+                  </div>
                 )}
-              </div>
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="message"
-                  className="text-xs font-medium text-text-secondary"
+                <motion.button
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-accent-primary/20 hover:opacity-95 disabled:opacity-60 transition-opacity"
                 >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell me about your project or opportunity..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors resize-none"
-                />
-                {errors.message && (
-                  <p className="text-xs text-red-400">{errors.message}</p>
-                )}
-              </div>
-
-              {status !== 'idle' && (
-                <div
-                  className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${
-                    status === 'success'
-                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                      : 'bg-red-500/10 border-red-500/30 text-red-400'
-                  }`}
-                >
-                  {status === 'success' ? (
-                    <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+                  {isSubmitting ? (
+                    <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   ) : (
-                    <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                    <>
+                      Send Message
+                      <Send size={15} />
+                    </>
                   )}
-                  <span>{statusMessage}</span>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3 rounded-xl bg-accent-primary text-bg-primary font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60 transition-opacity"
-              >
-                {isSubmitting ? (
-                  <span className="w-5 h-5 border-2 border-bg-primary border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <>
-                    Send Message
-                    <Send size={15} />
-                  </>
-                )}
-              </button>
-            </form>
+                </motion.button>
+              </form>
+            </SpotlightCard>
           </div>
         </div>
       </div>

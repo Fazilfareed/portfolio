@@ -16,6 +16,7 @@ import {
   ProjectCategory,
   ProjectItem,
 } from '../data/portfolioData';
+import { SectionHeader, SpotlightCard } from './MotionPrimitives';
 
 export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
@@ -47,31 +48,18 @@ export const Projects: React.FC = () => {
     : filteredProjects;
 
   return (
-    <section id="projects" className="py-20 border-t border-border">
+    <section id="projects" className="py-24 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
-        >
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-accent-primary">
-              03 / Selected &amp; Complete Work
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary mt-2">
-              Projects ({PROJECTS.length})
-            </h2>
-            <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-2xl">
-              Production web portals, AI agents, network infrastructure, mobile
-              apps, and hardware prototypes built across academic &amp;
-              independent work.
-            </p>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-2">
+          <SectionHeader
+            index="03"
+            eyebrow="Selected & Complete Work"
+            title={`Projects (${PROJECTS.length})`}
+            description="Production web portals, AI & voice automation, network infrastructure, mobile apps, and hardware prototypes built across academic & independent work."
+          />
 
           {/* Search Bar */}
-          <div className="relative w-full md:w-64">
+          <div className="relative w-full md:w-64 mb-12">
             <Search
               size={15}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted"
@@ -82,7 +70,7 @@ export const Projects: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tech or project..."
               aria-label="Search projects"
-              className="w-full pl-9 pr-8 py-2 rounded-xl bg-bg-card border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors"
+              className="w-full pl-9 pr-8 py-2.5 rounded-xl glass-surface border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary transition-colors"
             />
             {searchQuery && (
               <button
@@ -95,9 +83,9 @@ export const Projects: React.FC = () => {
               </button>
             )}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Category Tabs */}
+        {/* Animated Category Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
           {PROJECT_CATEGORIES.map((category) => {
             const count =
@@ -110,16 +98,23 @@ export const Projects: React.FC = () => {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border ${
+                className={`relative px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors border ${
                   active
-                    ? 'bg-accent-primary text-bg-primary border-accent-primary font-semibold'
-                    : 'bg-bg-card border-border text-text-secondary hover:text-text-primary hover:border-accent-primary/40'
+                    ? 'text-white border-transparent font-semibold'
+                    : 'glass-surface border-border text-text-secondary hover:text-text-primary hover:border-accent-primary/40'
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary -z-10"
+                  />
+                )}
                 {category}
                 <span
                   className={`ml-1.5 font-mono text-[11px] ${
-                    active ? 'opacity-80' : 'text-text-muted'
+                    active ? 'opacity-85' : 'text-text-muted'
                   }`}
                 >
                   {count}
@@ -131,7 +126,7 @@ export const Projects: React.FC = () => {
 
         {/* Grid */}
         {visibleProjects.length === 0 ? (
-          <div className="p-12 rounded-2xl bg-bg-card border border-border text-center space-y-2">
+          <div className="p-12 rounded-2xl glass-surface border border-border text-center space-y-2">
             <p className="text-text-primary font-medium">
               No projects match &ldquo;{searchQuery}&rdquo;
             </p>
@@ -147,88 +142,93 @@ export const Projects: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleProjects.map((project) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer rounded-2xl bg-bg-card border border-border p-6 flex flex-col justify-between gap-5 hover:border-accent-primary/50 hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <div className="space-y-3">
-                  {/* Top Row */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono text-text-muted">
-                      {project.year} · {project.category}
-                    </span>
-                    <div
-                      className="flex items-center gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} GitHub`}
-                          className="text-text-muted hover:text-accent-primary transition-colors p-1"
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((project, idx) => (
+                <SpotlightCard
+                  key={project.id}
+                  tilt
+                  delay={Math.min(idx * 0.04, 0.24)}
+                  onClick={() => setSelectedProject(project)}
+                  className="cursor-pointer p-6 flex flex-col"
+                >
+                  <div className="flex flex-col justify-between gap-5 h-full">
+                    <div className="space-y-3">
+                      {/* Top Row */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-accent-primary">
+                          {project.year} · {project.category}
+                        </span>
+                        <div
+                          className="flex items-center gap-2"
+                          onClick={(e) => e.stopPropagation()}
                         >
-                          <Github size={16} />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} Live Link`}
-                          className="text-text-muted hover:text-accent-primary transition-colors p-1"
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${project.title} GitHub`}
+                              className="text-text-muted hover:text-accent-primary transition-colors p-1"
+                            >
+                              <Github size={16} />
+                            </a>
+                          )}
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${project.title} Live Link`}
+                              className="text-text-muted hover:text-accent-primary transition-colors p-1"
+                            >
+                              <ExternalLink size={16} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Title */}
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-display text-lg font-semibold text-text-primary group-hover:text-accent-primary transition-colors leading-snug">
+                          {project.title}
+                        </h3>
+                        <ArrowUpRight
+                          size={16}
+                          className="text-text-muted group-hover:text-accent-primary shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </div>
+
+                      {/* Summary */}
+                      <p className="text-sm text-text-secondary leading-relaxed line-clamp-3">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    {/* Tech Stack */}
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
+                      {project.tech.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded-md bg-bg-secondary/80 border border-border text-[11px] font-mono text-text-secondary"
                         >
-                          <ExternalLink size={16} />
-                        </a>
+                          {tech}
+                        </span>
+                      ))}
+                      {project.tech.length > 4 && (
+                        <span className="px-2 py-0.5 rounded-md bg-bg-secondary/80 text-[11px] font-mono text-text-muted">
+                          +{project.tech.length - 4}
+                        </span>
                       )}
                     </div>
                   </div>
-
-                  {/* Title */}
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-display text-lg font-semibold text-text-primary group-hover:text-accent-primary transition-colors leading-snug">
-                      {project.title}
-                    </h3>
-                    <ArrowUpRight
-                      size={16}
-                      className="text-text-muted group-hover:text-accent-primary shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </div>
-
-                  {/* Summary */}
-                  <p className="text-sm text-text-secondary leading-relaxed line-clamp-3">
-                    {project.summary}
-                  </p>
-                </div>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
-                  {project.tech.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded-md bg-bg-secondary border border-border text-[11px] font-mono text-text-secondary"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.tech.length > 4 && (
-                    <span className="px-2 py-0.5 rounded-md bg-bg-secondary text-[11px] font-mono text-text-muted">
-                      +{project.tech.length - 4}
-                    </span>
-                  )}
-                </div>
-              </motion.article>
-            ))}
-          </div>
+                </SpotlightCard>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         )}
 
         {/* Expand / Collapse All Button */}
@@ -236,10 +236,12 @@ export const Projects: React.FC = () => {
           searchQuery.trim() === '' &&
           filteredProjects.length > 9 && (
             <div className="mt-10 flex justify-center">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bg-card border border-border text-sm font-medium text-text-primary hover:border-accent-primary/60 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-surface border border-border text-sm font-medium text-text-primary hover:border-accent-primary/60 transition-colors"
               >
                 {showAll ? (
                   <>
@@ -252,7 +254,7 @@ export const Projects: React.FC = () => {
                     <ChevronDown size={16} />
                   </>
                 )}
-              </button>
+              </motion.button>
             </div>
           )}
       </div>
@@ -265,15 +267,15 @@ export const Projects: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, scale: 0.94, y: 16 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-2xl bg-bg-card border border-border p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto space-y-6"
+              className="w-full max-w-2xl rounded-2xl glass-surface border border-border p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto space-y-6"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1.5">
@@ -320,7 +322,7 @@ export const Projects: React.FC = () => {
                         key={idx}
                         className="flex items-start gap-2.5 text-sm text-text-secondary"
                       >
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent-primary shrink-0" />
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -336,7 +338,7 @@ export const Projects: React.FC = () => {
                   {selectedProject.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 rounded-lg bg-bg-secondary border border-border text-xs font-mono text-text-primary"
+                      className="px-2.5 py-1 rounded-lg bg-bg-secondary/80 border border-border text-xs font-mono text-text-primary"
                     >
                       {t}
                     </span>
@@ -351,7 +353,7 @@ export const Projects: React.FC = () => {
                       href={selectedProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-primary text-bg-primary text-sm font-semibold hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary text-white text-sm font-semibold hover:opacity-90 transition-opacity"
                     >
                       <Github size={16} />
                       View Repository

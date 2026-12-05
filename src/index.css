@@ -9,29 +9,31 @@
 /* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
 
 :root {
-  --bg-primary: #fafafa;
-  --bg-secondary: #f4f4f5;
-  --bg-card: #ffffff;
-  --accent-primary: #0d9488;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #eef2ff;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --accent-primary: #0284c7;
   --accent-secondary: #4f46e5;
-  --accent-subtle: rgba(13, 148, 136, 0.1);
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
-  --border: rgba(9, 9, 11, 0.09);
+  --accent-tertiary: #059669;
+  --accent-subtle: rgba(2, 132, 199, 0.1);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border: rgba(15, 23, 42, 0.09);
 }
 
 .dark {
-  --bg-primary: #09090b;
-  --bg-secondary: #111114;
-  --bg-card: #141418;
-  --accent-primary: #2dd4bf;
+  --bg-primary: #050816;
+  --bg-secondary: #0b1121;
+  --bg-card: rgba(13, 19, 38, 0.72);
+  --accent-primary: #38bdf8;
   --accent-secondary: #818cf8;
-  --accent-subtle: rgba(45, 212, 191, 0.1);
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --border: rgba(255, 255, 255, 0.08);
+  --accent-tertiary: #34d399;
+  --accent-subtle: rgba(56, 189, 248, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: rgba(148, 163, 184, 0.14);
 }
 
 html {
@@ -42,7 +44,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -54,10 +56,10 @@ h3,
 h4,
 .font-display {
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-/* Subtle custom scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -67,16 +69,19 @@ h4,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
+  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
-}
-
-/* Subtle architectural dot grid */
+/* Subtle dot grid */
 .bg-dot-grid {
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* Luminous glass surface */
+.glass-surface {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
